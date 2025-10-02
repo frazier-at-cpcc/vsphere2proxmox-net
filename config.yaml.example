@@ -1,0 +1,34 @@
+# vSphere to Proxmox Network Sync Configuration
+
+# vSphere connection settings
+vsphere:
+  host: vcenter.example.com
+  user: administrator@vsphere.local
+  password: your_vsphere_password
+  verify_ssl: false  # Set to true in production with valid certs
+
+# List of Proxmox servers to sync to
+proxmox_servers:
+  - host: proxmox1.example.com
+    user: root@pam
+    password: your_proxmox_password
+    verify_ssl: false  # Set to true in production with valid certs
+
+  - host: proxmox2.example.com
+    user: root@pam
+    password: your_proxmox_password
+    verify_ssl: false
+
+  # Add more Proxmox servers as needed
+  # - host: proxmox3.example.com
+  #   user: root@pam
+  #   password: your_proxmox_password
+  #   verify_ssl: false
+
+# Bridge to create VLANs on (default: vmbr0)
+bridge: vmbr0
+
+# Auto-apply network configuration after changes
+# WARNING: This will reload network config, which may cause brief network interruption
+# If false, you must manually apply changes in Proxmox UI or via CLI
+auto_apply: false
